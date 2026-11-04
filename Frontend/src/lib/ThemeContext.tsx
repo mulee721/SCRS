@@ -9,6 +9,12 @@ interface ThemeContextType {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
+// Default context value for SSR
+const defaultThemeValue: ThemeContextType = {
+  theme: "light",
+  setTheme: () => {},
+};
+
 export const ThemeProvider = ({ children }: { children: ReactNode }) => {
   const [theme, setTheme] = useState<ThemeMode>("light");
   const [mounted, setMounted] = useState(false);
@@ -36,11 +42,11 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
     }
   };
 
-  // Avoid flash by using a Portal render during hydration
-  if (!mounted) return <>{children}</>;
+  // Provide context value immediately (even during SSR)
+  const value = { theme, setTheme: handleSetTheme };
 
   return (
-    <ThemeContext.Provider value={{ theme, setTheme: handleSetTheme }}>
+    <ThemeContext.Provider value={value}>
       {children}
     </ThemeContext.Provider>
   );
@@ -49,7 +55,8 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
 export const useTheme = () => {
   const context = useContext(ThemeContext);
   if (!context) {
-    throw new Error("useTheme must be used within ThemeProvider");
+    // Return default during SSR when context is not available
+    return defaultThemeValue;
   }
   return context;
 };

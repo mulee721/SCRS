@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { toast } from "sonner";
 import {
   CalendarCheck, BarChart3, ShieldCheck, Bell, Gauge, GraduationCap,
@@ -127,20 +127,10 @@ function SectionBadge({ icon: Icon, label, C }: { icon: typeof Zap; label: strin
 
 /* ─── page ──────────────────────────────────────────────────── */
 function Home() {
-  const [mounted, setMounted] = useState(false);
-  
-  // Ensure component is mounted before accessing theme context
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-  
   const { theme } = useTheme();
   const isDark = theme === "dark";
   const C = getColors(isDark);
   const navigate = useNavigate();
-  
-  // Avoid rendering during SSR
-  if (!mounted) return null;
 
   /* contact form state */
   const [cf, setCf] = useState({ name: "", email: "", msg: "", honeypot: "" });

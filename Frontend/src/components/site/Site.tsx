@@ -374,7 +374,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         <div style={{ maxWidth: "80rem", margin: "0 auto", padding: "56px 24px 32px", position: "relative" }}>
           
           {/* ── CONTACT SECTION HEADER ── */}
-          <div style={{ marginBottom: "48px" }}>
+          <div id="contact" style={{ marginBottom: "48px" }}>
             <h3 style={{ color: C.text, fontSize: "18px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "2px", margin: "0 0 8px" }}>
               Get in Touch
             </h3>
@@ -512,7 +512,8 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                       {label}
                     </a>
                   </li>
-                ))}\n                </ul>
+                ))}
+              </ul>
             </div>
 
             {/* Portals Column */}
@@ -540,7 +541,8 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                       {label}
                     </a>
                   </li>
-                ))}\n                </ul>
+                ))}
+              </ul>
             </div>
 
             {/* Support Column */}
@@ -568,7 +570,8 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                       {label}
                     </a>
                   </li>
-                ))}\n                </ul>
+                ))}
+              </ul>
             </div>
           </div>
 

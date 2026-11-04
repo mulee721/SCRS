@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { toast } from "sonner";
 import {
   CalendarCheck, BarChart3, ShieldCheck, Bell, Gauge, GraduationCap,
@@ -127,10 +127,20 @@ function SectionBadge({ icon: Icon, label, C }: { icon: typeof Zap; label: strin
 
 /* ─── page ──────────────────────────────────────────────────── */
 function Home() {
+  const [mounted, setMounted] = useState(false);
+  
+  // Ensure component is mounted before accessing theme context
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+  
   const { theme } = useTheme();
   const isDark = theme === "dark";
   const C = getColors(isDark);
   const navigate = useNavigate();
+  
+  // Avoid rendering during SSR
+  if (!mounted) return null;
 
   /* contact form state */
   const [cf, setCf] = useState({ name: "", email: "", msg: "", honeypot: "" });
@@ -228,31 +238,57 @@ function Home() {
                 {/* Image Area with Students Photo */}
                 <div className="animate-slide-right" style={{ position: "relative", zIndex: 2, width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center" }}>
                   <div style={{
-                    width: "100%", height: "100%", borderRadius: "20px", border: `2px solid ${C.border}`,
+                    width: "100%", 
+                    height: "100%", 
+                    borderRadius: "20px", 
+                    border: `2px solid ${C.border}`,
                     background: isDark ? "linear-gradient(135deg, #1a3a4a, #0f2a3a)" : "linear-gradient(135deg, #e0f7fa, #b3e5fc)",
-                    display: "flex", alignItems: "center", justifyContent: "center", boxShadow: `0 20px 60px ${isDark ? "rgba(0,0,0,0.3)" : "rgba(0,0,0,0.1)"}`,
-                    position: "relative", overflow: "hidden"
+                    display: "flex", 
+                    alignItems: "center", 
+                    justifyContent: "center", 
+                    boxShadow: `0 20px 60px ${isDark ? "rgba(0,0,0,0.3)" : "rgba(0,0,0,0.1)"}`,
+                    position: "relative", 
+                    overflow: "hidden",
+                    backgroundSize: "cover", 
+                    backgroundPosition: "center",
+                    backgroundImage: `url('/university-campus-bg.svg')`
                   }}>
-                    {/* Background Gradient Overlay */}
-                    <div style={{ position: "absolute", inset: 0, background: isDark ? "linear-gradient(135deg, rgba(8,145,178,0.1) 0%, rgba(6,182,212,0.05) 100%)" : "linear-gradient(135deg, rgba(8,145,178,0.08) 0%, rgba(6,182,212,0.04) 100%)" }} />
+                    {/* Dark Overlay */}
+                    <div style={{ position: "absolute", inset: 0, background: isDark ? "linear-gradient(135deg, rgba(8,145,178,0.2) 0%, rgba(6,182,212,0.1) 100%)" : "linear-gradient(135deg, rgba(8,145,178,0.1) 0%, rgba(6,182,212,0.05) 100%)" }} />
                     
-                    {/* Image */}
-                    <img 
-                      src="/students-hero.jpg"
-                      alt="Students in graduation robes reading together"
-                      style={{
-                        position: "relative",
-                        zIndex: 2,
-                        width: "100%",
-                        height: "100%",
-                        objectFit: "cover",
-                        borderRadius: "18px"
-                      }}
-                      onError={(e) => {
-                        // Fallback if image doesn't exist
-                        e.currentTarget.style.display = "none";
-                      }}
-                    />
+                    {/* Content - Students Illustration */}
+                    <div style={{ position: "relative", zIndex: 2, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", height: "100%", width: "100%", textAlign: "center" }}>
+                      {/* Main Title */}
+                      <h3 style={{ color: C.text, fontSize: "28px", fontWeight: 800, margin: "0 0 20px", zIndex: 10, position: "relative" }}>
+                        Meet Our Students
+                      </h3>
+
+                      {/* Students Group Visualization */}
+                      <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "center", gap: "-12px", position: "relative", marginBottom: "30px" }}>
+                        {/* Student 1 */}
+                        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", transform: "translateY(16px)" }}>
+                          <div style={{ width: "52px", height: "52px", borderRadius: "50%", background: `linear-gradient(135deg, #FFB6C1, #FFC0CB)`, border: `2px solid ${C.accent}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "24px", marginBottom: "4px" }}>👩</div>
+                          <div style={{ width: "44px", height: "60px", background: `linear-gradient(135deg, #4a5568, #2d3748)`, borderRadius: "6px" }} />
+                        </div>
+
+                        {/* Student 2 (Center - highlighted) */}
+                        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", marginBottom: "24px", zIndex: 10 }}>
+                          <div style={{ width: "64px", height: "64px", borderRadius: "50%", background: `linear-gradient(135deg, #87CEEB, #B0E0E6)`, border: `3px solid ${C.accent}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "28px", marginBottom: "6px", boxShadow: `0 8px 24px ${C.accent}40` }}>🧑</div>
+                          <div style={{ width: "54px", height: "72px", background: `linear-gradient(135deg, #3b82f6, #1e40af)`, borderRadius: "8px" }} />
+                        </div>
+
+                        {/* Student 3 */}
+                        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", transform: "translateY(16px)" }}>
+                          <div style={{ width: "52px", height: "52px", borderRadius: "50%", background: `linear-gradient(135deg, #D2B48C, #DEB887)`, border: `2px solid ${C.accent}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "24px", marginBottom: "4px" }}>👨</div>
+                          <div style={{ width: "44px", height: "60px", background: `linear-gradient(135deg, #4a5568, #2d3748)`, borderRadius: "6px" }} />
+                        </div>
+                      </div>
+
+                      {/* Subtitle */}
+                      <p style={{ color: C.textMuted, fontSize: "16px", fontWeight: 600, margin: 0, position: "relative", zIndex: 10 }}>
+                        Ready to register courses
+                      </p>
+                    </div>
                   </div>
                 </div>
               </div>

@@ -168,7 +168,7 @@ function Home() {
                 {/* Main Headline */}
                 <h1 className="animate-fade-up" style={{ color: C.text, fontSize: "clamp(2.75rem, 6vw, 4.5rem)", fontWeight: 800, lineHeight: 1.15, letterSpacing: "-0.03em", margin: "0 0 24px", animationDelay: "0.1s" }}>
                   Course Registration<br />
-                  <span style={{ background: `linear-gradient(120deg, ${C.accent}, ${C.accent2})`, backgroundClip: "text", WebkitBackgroundClip: "text", color: "transparent", display: "inline" }}>Made Simple</span>
+                  <span style={{ color: "#ffffff", display: "inline" }}>Made Simple</span>
                 </h1>
 
                 {/* Subheading */}

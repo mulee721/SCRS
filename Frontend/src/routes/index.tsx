@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -130,6 +130,7 @@ function Home() {
   const { theme } = useTheme();
   const isDark = theme === "dark";
   const C = getColors(isDark);
+  const navigate = useNavigate();
 
   /* contact form state */
   const [cf, setCf] = useState({ name: "", email: "", msg: "", honeypot: "" });
@@ -137,99 +138,150 @@ function Home() {
   const [cfLoading, setCfLoading] = useState(false);
   const [cfSent, setCfSent] = useState(false);
 
+  /* handle nav click: scroll to section */
+  const handleNavClick = (hash: string) => {
+    if (!hash) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    const el = document.querySelector(hash);
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
     <SiteLayout>
 
       {/* ══════════ HERO ══════════ */}
-      <CampusBackground overlayOpacity={isDark ? 0.25 : 0.15} parallax theme={theme} pageType="landing">
-        <section id="home" style={{ position: "relative", overflow: "hidden", padding: "80px 24px 64px" }}>
-          <div style={{ maxWidth: "80rem", margin: "0 auto" }}>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
-              {/* left */}
-              <div style={{ position: "relative", zIndex: 10 }}>
-                <div className="animate-slide-down" style={{ display: "inline-flex", alignItems: "center", gap: "8px", background: `${C.accent}15`, border: `1px solid ${C.accent}35`, borderRadius: "100px", padding: "6px 18px", marginBottom: "24px" }}>
-                  <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: C.accent, boxShadow: `0 0 8px ${C.accent}`, display: "inline-block" }} />
-                  <span style={{ color: C.labelAccent, fontSize: "12px", fontWeight: 600 }}>The University · Final-year IT project</span>
+      <CampusBackground overlayOpacity={isDark ? 0.3 : 0.08} parallax theme={theme} pageType="landing">
+        <section id="home" style={{ position: "relative", overflow: "hidden", padding: "clamp(60px, 8vw, 120px) 24px" }}>
+          <div style={{ maxWidth: "90rem", margin: "0 auto" }}>
+            {/* Main Grid */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+              {/* Left: Content */}
+              <div style={{ position: "relative", zIndex: 10, display: "flex", flexDirection: "column", justifyContent: "center" }}>
+                {/* Badge */}
+                <div className="animate-slide-down" style={{ display: "inline-flex", alignItems: "center", gap: "8px", background: `${C.accent}20`, border: `1px solid ${C.accent}40`, borderRadius: "100px", padding: "8px 20px", marginBottom: "28px", width: "fit-content" }}>
+                  <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: C.accent, display: "inline-block" }} />
+                  <span style={{ color: C.labelAccent, fontSize: "13px", fontWeight: 700, letterSpacing: "0.5px" }}>MODERN ACADEMIC PLATFORM</span>
                 </div>
 
-                <h1 className="animate-fade-up" style={{ color: C.text, fontSize: "clamp(2.5rem, 5vw, 4.25rem)", fontWeight: 700, lineHeight: 1.1, letterSpacing: "-0.02em", margin: "0 0 20px", animationDelay: "0.1s" }}>
-                  The modern way to<br />
-                  <span style={{ color: C.accent, textShadow: `0 0 20px ${C.accent}25` }}>register courses.</span>
+                {/* Main Headline */}
+                <h1 className="animate-fade-up" style={{ color: C.text, fontSize: "clamp(2.75rem, 6vw, 4.5rem)", fontWeight: 800, lineHeight: 1.15, letterSpacing: "-0.03em", margin: "0 0 24px", animationDelay: "0.1s" }}>
+                  Course Registration<br />
+                  <span style={{ background: `linear-gradient(120deg, ${C.accent}, ${C.accent2})`, backgroundClip: "text", WebkitBackgroundClip: "text", color: "transparent", display: "inline" }}>Made Simple</span>
                 </h1>
 
-                <p className="animate-fade-up" style={{ color: C.textMuted, fontSize: "clamp(16px, 2vw, 18px)", lineHeight: 1.6, maxWidth: "520px", margin: "0 0 28px", animationDelay: "0.2s" }}>
-                  Automatic timetable conflict detection, credit-limit enforcement, and real-time grade tracking — built for students, lecturers and administrators at your fingertips.
+                {/* Subheading */}
+                <p className="animate-fade-up" style={{ color: C.textMuted, fontSize: "clamp(16px, 2vw, 20px)", lineHeight: 1.7, maxWidth: "540px", margin: "0 0 32px", fontWeight: 500, animationDelay: "0.15s" }}>
+                  Streamlined course registration with intelligent conflict detection, real-time grade tracking, and role-based dashboards for students, lecturers, and administrators.
                 </p>
 
-                <div className="animate-fade-up" style={{ display: "flex", flexWrap: "wrap", gap: "16px", marginBottom: "20px", animationDelay: "0.3s" }}>
-                  <Btn to="/login" C={C}>Get started free <ArrowRight size={16} /></Btn>
-                  <Btn to="/register" outline C={C}>Create student account</Btn>
+                {/* Stats Row */}
+                <div className="animate-fade-up" style={{ display: "flex", gap: "24px", marginBottom: "40px", flexWrap: "wrap", animationDelay: "0.2s" }}>
+                  {[
+                    { num: "10K+", label: "Students Served" },
+                    { num: "500+", label: "Courses" },
+                    { num: "99.9%", label: "Uptime" },
+                  ].map(({ num, label }) => (
+                    <div key={label}>
+                      <p style={{ color: C.accent, fontSize: "28px", fontWeight: 800, margin: 0, fontFamily: "Plus Jakarta Sans, sans-serif" }}>{num}</p>
+                      <p style={{ color: C.textMuted, fontSize: "13px", fontWeight: 600, textTransform: "uppercase", letterSpacing: "1px", margin: "4px 0 0" }}>{label}</p>
+                    </div>
+                  ))}
                 </div>
 
-                <div className="animate-fade-up" style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "28px", animationDelay: "0.4s" }}>
-                  <span style={{ color: C.textMuted, fontSize: "14px" }}>Built for students, lecturers and administrators</span>
+                {/* CTA Buttons */}
+                <div className="animate-fade-up" style={{ display: "flex", gap: "16px", marginBottom: "40px", flexWrap: "wrap", animationDelay: "0.25s" }}>
+                  <button style={{ display: "inline-flex", alignItems: "center", gap: "8px", padding: "14px 32px", borderRadius: "12px", fontWeight: 700, fontSize: "16px", background: `linear-gradient(135deg, ${C.accent}, ${C.accent2})`, color: C.btnText, border: "none", cursor: "pointer", boxShadow: `0 8px 24px ${C.accent}40`, transition: "all 200ms ease-out" }}
+                    onMouseEnter={(e) => { e.currentTarget.style.transform = "translateY(-2px)"; e.currentTarget.style.boxShadow = `0 12px 32px ${C.accent}50`; }}
+                    onMouseLeave={(e) => { e.currentTarget.style.transform = "translateY(0)"; e.currentTarget.style.boxShadow = `0 8px 24px ${C.accent}40`; }}
+                    onClick={() => navigate({ to: "/register" })}>
+                    Get Started Free
+                    <ArrowRight size={18} />
+                  </button>
+                  <button style={{ display: "inline-flex", alignItems: "center", gap: "8px", padding: "14px 32px", borderRadius: "12px", fontWeight: 700, fontSize: "16px", background: "transparent", color: C.labelAccent, border: `2px solid ${C.labelAccent}`, cursor: "pointer", transition: "all 200ms ease-out" }}
+                    onMouseEnter={(e) => { e.currentTarget.style.background = `${C.labelAccent}10`; e.currentTarget.style.transform = "translateY(-2px)"; }}
+                    onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.transform = "translateY(0)"; }}
+                    onClick={() => handleNavClick("#features")}>
+                    Learn More
+                  </button>
                 </div>
 
-                <div className="animate-fade-up grid grid-cols-1 sm:grid-cols-2 gap-3" style={{ animationDelay: "0.5s" }}>
-                  {HERO_CHECKLIST.map((item) => (
-                    <span key={item} style={{ display: "flex", alignItems: "center", gap: "8px", color: C.textMuted, fontSize: "14px" }}>
-                      <CheckCircle2 size={16} color={C.accent} style={{ flexShrink: 0 }} />{item}
-                    </span>
+                {/* Features List */}
+                <div className="animate-fade-up" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px 20px", animationDelay: "0.3s" }}>
+                  {["Auto Conflict Detection", "Smart Credit Limits", "Real-Time Grades", "Mobile Optimized"].map((feature) => (
+                    <div key={feature} style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                      <div style={{ width: "20px", height: "20px", borderRadius: "50%", background: `${C.accent}25`, border: `1.5px solid ${C.accent}50`, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                        <CheckCircle2 size={12} color={C.accent} />
+                      </div>
+                      <span style={{ color: C.text, fontSize: "14px", fontWeight: 600 }}>{feature}</span>
+                    </div>
                   ))}
                 </div>
               </div>
 
-              {/* right: dashboard preview */}
-              <div className="hidden lg:flex items-center justify-center" style={{ position: "relative" }}>
-                <div style={{ position: "absolute", width: "380px", height: "380px", borderRadius: "50%", background: `radial-gradient(circle, ${C.accent}25 0%, transparent 70%)`, filter: "blur(60px)", zIndex: 0 }} />
-                <div className="animate-slide-right" style={{ position: "relative", zIndex: 1, width: "100%", maxWidth: "420px", animationDelay: "0.2s" }}>
-                  <div className="animate-float" style={{ animationDelay: "0.9s" }}>
-                    <div style={{ borderRadius: "20px", overflow: "hidden", border: `1px solid ${C.cardBorder}`, boxShadow: `0 40px 80px ${isDark ? "rgba(0,0,0,0.4)" : "rgba(0,0,0,0.12)"}, 0 0 40px ${C.accent}15`, background: C.cardSolid, backdropFilter: "blur(8px)" }}>
-                      <div style={{ background: isDark ? "#0a1420" : "#1a2a3a", padding: "12px 16px", display: "flex", alignItems: "center", gap: "8px", borderBottom: `1px solid ${C.accent}20` }}>
-                        <div style={{ display: "flex", gap: "6px" }}>
-                          {["#ff5f57", "#febc2e", "#28c840"].map((col) => <div key={col} style={{ width: "12px", height: "12px", borderRadius: "50%", background: col }} />)}
-                        </div>
-                        <div style={{ flex: 1, background: isDark ? C.bg : "rgba(255,255,255,0.1)", borderRadius: "6px", padding: "4px 12px", display: "flex", alignItems: "center", gap: "4px", marginLeft: "8px" }}>
-                          <div style={{ width: "6px", height: "6px", borderRadius: "50%", background: C.accent }} />
-                          <span style={{ color: isDark ? C.textMuted : "rgba(255,255,255,0.6)", fontSize: "12px" }}>scrs.university.edu</span>
-                        </div>
+              {/* Right: Visual Section */}
+              <div className="hidden lg:flex items-center justify-center" style={{ position: "relative", height: "600px" }}>
+                {/* Gradient Background */}
+                <div style={{ position: "absolute", inset: 0, background: `radial-gradient(circle at 60% 40%, ${C.accent}15 0%, transparent 65%)`, borderRadius: "24px", zIndex: 0 }} />
+
+                {/* Upper Image Area (Students) */}
+                <div className="animate-slide-right" style={{ position: "relative", zIndex: 2, width: "100%", height: "280px", marginBottom: "20px", marginRight: "40px" }}>
+                  <div style={{
+                    width: "100%", height: "100%", borderRadius: "20px", border: `2px solid ${C.border}`,
+                    background: isDark ? "linear-gradient(135deg, #1a3a4a, #0f2a3a)" : "linear-gradient(135deg, #e0f7fa, #b3e5fc)",
+                    display: "flex", alignItems: "center", justifyContent: "center", boxShadow: `0 20px 60px ${isDark ? "rgba(0,0,0,0.3)" : "rgba(0,0,0,0.1)"}`,
+                    position: "relative", overflow: "hidden"
+                  }}>
+                    <div style={{ position: "absolute", inset: 0, background: isDark ? "linear-gradient(135deg, rgba(8,145,178,0.1) 0%, rgba(6,182,212,0.05) 100%)" : "linear-gradient(135deg, rgba(8,145,178,0.08) 0%, rgba(6,182,212,0.04) 100%)" }} />
+                    <div style={{ textAlign: "center", color: C.accent, fontSize: "80px", opacity: 0.3, zIndex: 1 }}>🎓</div>
+                  </div>
+                </div>
+
+                {/* Lower Dashboard Card */}
+                <div className="animate-slide-right" style={{ position: "relative", zIndex: 3, width: "100%", height: "280px", marginLeft: "40px", animationDelay: "0.1s" }}>
+                  <div style={{
+                    width: "100%", height: "100%", borderRadius: "20px", border: `2px solid ${C.cardBorder}`,
+                    background: C.cardSolid, boxShadow: `0 20px 60px ${isDark ? "rgba(0,0,0,0.4)" : "rgba(0,0,0,0.12)"}`,
+                    overflow: "hidden", display: "flex", flexDirection: "column"
+                  }}>
+                    {/* Browser Bar */}
+                    <div style={{ background: isDark ? "#0a1420" : "#f5f5f5", padding: "12px 16px", display: "flex", alignItems: "center", gap: "8px", borderBottom: `1px solid ${C.border}` }}>
+                      <div style={{ display: "flex", gap: "6px" }}>
+                        {["#ff5f57", "#febc2e", "#28c840"].map((col) => <div key={col} style={{ width: "12px", height: "12px", borderRadius: "50%", background: col }} />)}
                       </div>
-                      <div style={{ background: C.bg, padding: "20px" }}>
-                        <div style={{ display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: "10px", marginBottom: "16px" }}>
-                          {[{ label: "Registered", val: "4", col: C.accent }, { label: "Credits", val: "15", col: "#0891b2" }, { label: "GPA", val: "3.7", col: "#b91c1c" }, { label: "Alerts", val: "2", col: "#15803d" }].map(({ label, val, col }) => (
-                            <div key={label} style={{ background: C.card, border: `1px solid ${C.cardBorder}`, borderRadius: "10px", padding: "14px" }}>
-                              <div style={{ width: "6px", height: "6px", borderRadius: "50%", background: col, marginBottom: "8px" }} />
-                              <p style={{ color: col, fontSize: "22px", fontWeight: 700, margin: "0 0 2px", fontFamily: "Plus Jakarta Sans, sans-serif" }}>{val}</p>
-                              <p style={{ color: C.textMuted, fontSize: "14px", margin: 0 }}>{label}</p>
-                            </div>
-                          ))}
-                        </div>
-                        <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-                          {["CS101 · Mon 10:00", "CS201 · Tue 14:00", "BUS201 · Thu 9:00"].map((c) => (
-                            <div key={c} style={{ background: `${C.accent}10`, border: `1px solid ${C.accent}30`, borderRadius: "8px", padding: "8px 12px", display: "flex", alignItems: "center", gap: "8px" }}>
-                              <div style={{ width: "5px", height: "5px", borderRadius: "50%", background: C.accent, flexShrink: 0 }} />
-                              <span style={{ color: C.textMuted, fontSize: "12px" }}>{c}</span>
-                            </div>
-                          ))}
-                        </div>
+                      <div style={{ flex: 1, marginLeft: "8px", fontSize: "12px", color: C.textMuted, fontWeight: 500 }}>scrs.university.edu</div>
+                    </div>
+
+                    {/* Dashboard Content */}
+                    <div style={{ flex: 1, padding: "20px", overflow: "hidden", display: "flex", flexDirection: "column" }}>
+                      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px", marginBottom: "16px" }}>
+                        {[
+                          { label: "Registered", val: "4", col: C.accent },
+                          { label: "Credits", val: "15", col: "#0891b2" },
+                          { label: "GPA", val: "3.7", col: "#b91c1c" },
+                          { label: "Alerts", val: "2", col: "#15803d" },
+                        ].map(({ label, val, col }) => (
+                          <div key={label} style={{ background: `${col}12`, border: `1px solid ${col}30`, borderRadius: "12px", padding: "14px", textAlign: "center" }}>
+                            <p style={{ color: col, fontSize: "20px", fontWeight: 800, margin: 0, fontFamily: "Plus Jakarta Sans, sans-serif" }}>{val}</p>
+                            <p style={{ color: C.textMuted, fontSize: "12px", fontWeight: 600, margin: "4px 0 0" }}>{label}</p>
+                          </div>
+                        ))}
+                      </div>
+
+                      {/* Schedule Preview */}
+                      <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: "8px" }}>
+                        {["CS101 · Mon 10:00", "CS201 · Tue 14:00"].map((course) => (
+                          <div key={course} style={{ background: `${C.accent}10`, border: `1px solid ${C.accent}30`, borderRadius: "10px", padding: "10px 12px", display: "flex", alignItems: "center", gap: "8px", fontSize: "13px", color: C.textMuted }}>
+                            <div style={{ width: "6px", height: "6px", borderRadius: "50%", background: C.accent, flexShrink: 0 }} />
+                            {course}
+                          </div>
+                        ))}
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
-            </div>
-
-            {/* stats strip */}
-            <div className="flex flex-wrap justify-center gap-6 sm:gap-12" style={{ marginTop: "56px", paddingTop: "40px", borderTop: `1px solid ${C.border}` }}>
-              {heroStats.map(({ value, label, icon: Icon }) => (
-                <div key={label} style={{ textAlign: "center", flex: "1 1 120px", maxWidth: "240px" }}>
-                  <div style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: "40px", height: "40px", borderRadius: "10px", background: `${C.accent}18`, border: `1px solid ${C.accent}30`, marginBottom: "10px" }}>
-                    <Icon size={18} color={C.accent} />
-                  </div>
-                  <p style={{ color: C.accent, fontSize: "clamp(1.75rem, 3vw, 2.5rem)", fontWeight: 700, margin: "0 0 4px", fontFamily: "Plus Jakarta Sans, sans-serif" }}>{value}</p>
-                  <p style={{ color: C.textMuted, fontSize: "14px", margin: 0, fontWeight: 500 }}>{label}</p>
-                </div>
-              ))}
             </div>
           </div>
         </section>

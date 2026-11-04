@@ -10,7 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { AppShell, type NavItem } from "@/components/app/AppShell";
-import { Avatar, Badge, Card, CardHead, DataTable, EmptyState, Field, NativeSelect, PageHeader, SearchInput, StatCard } from "@/components/app/kit";
+import { Avatar, Badge, Card, CardHead, DataTable, EmptyState, Field, NativeSelect, PageHeader, ProfilePicture, SearchInput, StatCard } from "@/components/app/kit";
 import { AnnouncementList, SettingsPage, TimetableGrid } from "@/components/app/shared";
 
 export const lecturerNav: NavItem[] = [
@@ -218,7 +218,11 @@ function Profile() {
   return (
     <>
       <PageHeader title="Profile" />
-      <Card className="max-w-2xl"><div className="flex items-center gap-4 border-b p-5"><Avatar name={L.me.name} className="size-14 text-lg" /><div><p className="font-semibold">{L.me.name}</p><p className="text-xs text-muted-foreground">{L.me.email}</p></div></div>
+      <Card className="max-w-2xl">
+        <div className="flex flex-col items-center gap-4 border-b p-6 sm:flex-row sm:items-center">
+          <ProfilePicture name={L.me.name} email={L.me.email} size="size-20" />
+          <div><p className="font-semibold">{L.me.name}</p><p className="text-xs text-muted-foreground">{L.me.email}</p></div>
+        </div>
         <div className="grid gap-4 p-5 sm:grid-cols-2">
           <Field label="Full name" error={f.name.trim().length < 3 ? "Required" : undefined}><Input value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /></Field>
           <Field label="Academic title"><Input value={f.title} onChange={(e) => setF({ ...f, title: e.target.value })} /></Field>

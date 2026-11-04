@@ -1,10 +1,9 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { Bell, LogOut, Menu, Moon, Sun, type LucideIcon } from "lucide-react";
+import { Bell, LogOut, Moon, Sun, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useStore } from "@/lib/store";
 import type { Role } from "@/lib/data";
-import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Avatar, Confirm, Logo } from "./kit";
@@ -29,7 +28,6 @@ const base: Record<Role, "/student/$section" | "/lecturer/$section" | "/admin/$s
 export function AppShell({ role, nav, section, children }: { role: Role; nav: NavItem[]; section: string; children: ReactNode }) {
   const { session, ready, logout, notifications, update } = useStore();
   const navigate = useNavigate();
-  const [open, setOpen] = useState(false);
   const [confirmOut, setConfirmOut] = useState(false);
   const { dark, toggle } = useTheme();
 
@@ -57,7 +55,7 @@ export function AppShell({ role, nav, section, children }: { role: Role; nav: Na
         {nav.map((n) => {
           const active = n.section === section;
           return (
-            <Link key={n.section} to={base[role]} params={{ section: n.section }} onClick={() => setOpen(false)}
+            <Link key={n.section} to={base[role]} params={{ section: n.section }}
               className={cn("flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
                 active ? "bg-sidebar-primary text-sidebar-primary-foreground" : "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground")}>
               <n.icon className="size-4" />{n.label}
@@ -75,13 +73,9 @@ export function AppShell({ role, nav, section, children }: { role: Role; nav: Na
 
   return (
     <div className="flex min-h-screen w-full bg-background">
-      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 lg:block">{sidebar}</aside>
-      <Sheet open={open} onOpenChange={setOpen}>
-        <SheetContent side="left" className="w-64 border-0 p-0"><SheetTitle className="sr-only">Navigation</SheetTitle>{sidebar}</SheetContent>
-      </Sheet>
+      <aside className="sticky top-0 h-screen w-64 shrink-0">{sidebar}</aside>
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b bg-background/85 px-4 backdrop-blur sm:px-6">
-          <button className="rounded-lg p-2 hover:bg-muted lg:hidden" onClick={() => setOpen(true)} aria-label="Open menu"><Menu className="size-5" /></button>
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-semibold">{current?.label ?? "Dashboard"}</p>
             <p className="hidden text-xs text-muted-foreground sm:block">Fall 2026 · Registration open</p>
@@ -110,7 +104,7 @@ export function AppShell({ role, nav, section, children }: { role: Role; nav: Na
           </DropdownMenu>
           <DropdownMenu>
             <DropdownMenuTrigger className="flex items-center gap-2 rounded-lg p-1 transition-colors hover:bg-muted">
-              <Avatar name={session.name} />
+              <Avatar name={session.name} email={session.email} />
               <span className="hidden text-left md:block"><span className="block text-xs font-semibold">{session.name}</span><span className="block text-[10px] capitalize text-muted-foreground">{role}</span></span>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-52">

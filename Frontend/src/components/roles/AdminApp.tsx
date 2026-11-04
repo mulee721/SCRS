@@ -3,7 +3,7 @@ import { toast } from "sonner";
 import {
   Activity, BarChart3, BookOpen, Building2, CalendarRange,
   ClipboardList, Download, GraduationCap, LayoutDashboard,
-  Loader2, Megaphone, Pencil, Plus, Settings, Trash2, UserCog, Users, Eye,
+  Loader2, Megaphone, Pencil, Plus, Settings, Trash2, UserCog, Users, Eye, User,
 } from "lucide-react";
 import {
   Area, AreaChart, Bar, BarChart, CartesianGrid, Cell,
@@ -17,7 +17,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { AppShell, type NavItem } from "@/components/app/AppShell";
-import { Avatar, Badge, Card, CardHead, Confirm, DataTable, Field, NativeSelect, PageHeader, SearchInput, StatCard } from "@/components/app/kit";
+import { Avatar, Badge, Card, CardHead, Confirm, DataTable, Field, NativeSelect, PageHeader, ProfilePicture, SearchInput, StatCard } from "@/components/app/kit";
 import { AnnouncementList, SettingsPage } from "@/components/app/shared";
 
 export const adminNav: NavItem[] = [
@@ -30,7 +30,8 @@ export const adminNav: NavItem[] = [
   { section: "registrations",  label: "Registrations",         icon: ClipboardList },
   { section: "reports",        label: "Reports & Analytics",   icon: BarChart3 },
   { section: "announcements",  label: "Announcements",         icon: Megaphone },
-  { section: "settings",       label: "System Settings",       icon: Settings },
+  { section: "profile",        label: "Profile",               icon: User      },
+  { section: "settings",       label: "System Settings",       icon: Settings  },
 ];
 
 const tip = { contentStyle: { background: "var(--popover)", border: "1px solid var(--border)", borderRadius: 8, fontSize: 12 } };
@@ -1035,6 +1036,40 @@ function SystemSettings() {
   );
 }
 
+// ── Admin Profile ─────────────────────────────────────────────────────────────
+function AdminProfile() {
+  const st = useStore();
+  const name  = st.session?.name  ?? "Administrator";
+  const email = st.session?.email ?? "";
+  return (
+    <>
+      <PageHeader title="Profile" />
+      <div className="grid gap-6 lg:grid-cols-3">
+        <Card className="p-6 text-center">
+          <ProfilePicture name={name} email={email} />
+          <p className="mt-4 font-semibold">{name}</p>
+          <p className="text-xs text-muted-foreground">{email}</p>
+          <div className="mt-4 space-y-2 text-left text-sm">
+            {[["Role", "Administrator"], ["Access", "Full system"]].map(([k, v]) => (
+              <div key={k} className="flex justify-between border-t pt-2">
+                <span className="text-muted-foreground">{k}</span>
+                <span className="font-medium">{v}</span>
+              </div>
+            ))}
+          </div>
+        </Card>
+        <Card className="lg:col-span-2">
+          <CardHead title="Account information" desc="Admin accounts are provisioned by the system. Contact IT to change your email." />
+          <div className="grid gap-4 p-5 sm:grid-cols-2">
+            <Field label="Full name"><input value={name} disabled className="h-9 w-full rounded-md border border-input bg-muted px-3 text-sm text-muted-foreground" /></Field>
+            <Field label="Email address"><input value={email} disabled className="h-9 w-full rounded-md border border-input bg-muted px-3 text-sm text-muted-foreground" /></Field>
+          </div>
+        </Card>
+      </div>
+    </>
+  );
+}
+
 // ── Root ──────────────────────────────────────────────────────────────────────
 export function AdminApp({ section }: { section: string }) {
   const body = (() => {
@@ -1047,6 +1082,7 @@ export function AdminApp({ section }: { section: string }) {
       case "registrations": return <RegistrationsMgmt />;
       case "reports":       return <Reports />;
       case "announcements": return <AnnouncementsMgmt />;
+      case "profile":       return <AdminProfile />;
       case "settings":      return <SystemSettings />;
       default:              return <Overview />;
     }

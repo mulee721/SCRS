@@ -5,13 +5,12 @@ import { toast } from "sonner";
 import {
   CalendarCheck, BarChart3, ShieldCheck, Bell, Gauge, GraduationCap,
   ArrowRight, CheckCircle2, Users, BookOpen, Star, Zap, Clock,
-  CalendarDays, Moon, MapPin, Phone, Mail,
-  Linkedin, Github, Twitter, Instagram,
+  CalendarDays, Moon, Mail, MapPin,
 } from "lucide-react";
 import { SiteLayout } from "@/components/site/Site";
 import { CampusBackground } from "@/components/app/CampusBackground";
 import { useTheme } from "@/lib/ThemeContext";
-import { SITE_STATS, SOCIAL_PROOF, HERO_CHECKLIST } from "@/lib/site-constants";
+import { SITE_STATS, SOCIAL_PROOF, HERO_CHECKLIST, CONTACT_INFO, API_BASE as SITE_CONSTANTS_API } from "@/lib/site-constants";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -133,8 +132,9 @@ function Home() {
   const C = getColors(isDark);
 
   /* contact form state */
-  const [cf, setCf] = useState({ name: "", email: "", msg: "" });
+  const [cf, setCf] = useState({ name: "", email: "", msg: "", honeypot: "" });
   const [cfErr, setCfErr] = useState("");
+  const [cfLoading, setCfLoading] = useState(false);
   const [cfSent, setCfSent] = useState(false);
 
   return (
@@ -387,7 +387,7 @@ function Home() {
 
       {/* ══════════ TESTIMONIALS ══════════ */}
       <CampusBackground overlayOpacity={isDark ? 0.2 : 0.12} parallax theme={theme} pageType="landing">
-        <section style={{ borderTop: `1px solid ${C.border}`, borderBottom: `1px solid ${C.border}`, padding: "72px 24px" }}>
+        <section id="testimonials" style={{ borderTop: `1px solid ${C.border}`, borderBottom: `1px solid ${C.border}`, padding: "72px 24px" }}>
           <div style={{ maxWidth: "80rem", margin: "0 auto", background: C.sectionBg, padding: "48px clamp(20px, 4vw, 40px)", borderRadius: "24px", border: `1px solid ${C.border}` }}>
             <div style={{ textAlign: "center", marginBottom: "48px" }}>
               <SectionBadge icon={Star} label="Testimonials" C={C} />
@@ -412,153 +412,6 @@ function Home() {
                 </div>
               ))}
             </div>
-          </div>
-        </section>
-      </CampusBackground>
-
-      {/* ══════════ CONTACT ══════════ */}
-      <CampusBackground overlayOpacity={isDark ? 0.18 : 0.1} parallax={false} theme={theme} pageType="landing">
-        <section id="contact" style={{ padding: "72px 24px", borderTop: `1px solid ${C.border}` }}>
-          <div style={{ maxWidth: "80rem", margin: "0 auto", background: C.sectionBg, padding: "48px clamp(20px, 4vw, 48px)", borderRadius: "24px", border: `1px solid ${C.border}` }}>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-              {/* left: info */}
-              <div>
-                <SectionBadge icon={Mail} label="Contact" C={C} />
-                <h2 style={{ color: C.text, fontSize: "clamp(1.75rem, 4vw, 2.625rem)", fontWeight: 700, margin: "0 0 16px", lineHeight: 1.2 }}>Get in touch</h2>
-                <p style={{ color: C.textMuted, fontSize: "16px", lineHeight: 1.7, margin: "0 0 32px" }}>
-                  Questions about registration, account issues or anything else? Our registrar team is here to help.
-                </p>
-
-                <div style={{ display: "flex", flexDirection: "column", gap: "20px", marginBottom: "36px" }}>
-                  {[
-                    { Icon: MapPin, label: "Address",   value: "Main Campus, Jimma, Ethiopia" },
-                    { Icon: Phone,  label: "Phone",     value: "+251 972 272 667" },
-                    { Icon: Mail,   label: "Email",     value: "registrar@scrs.edu" },
-                  ].map(({ Icon, label, value }) => (
-                    <div key={label} style={{ display: "flex", alignItems: "flex-start", gap: "14px" }}>
-                      <div style={{ width: "40px", height: "40px", borderRadius: "10px", background: `${C.accent}18`, border: `1px solid ${C.accent}30`, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                        <Icon size={18} color={C.accent} />
-                      </div>
-                      <div>
-                        <p style={{ color: C.textMuted, fontSize: "12px", fontWeight: 600, textTransform: "uppercase", letterSpacing: "1px", margin: "0 0 2px" }}>{label}</p>
-                        <p style={{ color: C.text, fontSize: "15px", margin: 0 }}>{value}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                {/* social row */}
-                <div style={{ display: "flex", gap: "10px" }}>
-                  {[
-                    { href: "https://www.linkedin.com/mulee217", Icon: Linkedin, label: "LinkedIn" },
-                    { href: "https://github.com/mulee721",        Icon: Github,   label: "GitHub"   },
-                    { href: "https://x.com/DabaMuluge21496",      Icon: Twitter,  label: "X"        },
-                    { href: "https://www.instagram.com/mulee_19/",Icon: Instagram,label: "Instagram"},
-                  ].map(({ href, Icon, label }) => (
-                    <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label}
-                      style={{ width: "40px", height: "40px", borderRadius: "10px", border: `1px solid ${C.border}`, background: "transparent", color: C.textMuted, display: "flex", alignItems: "center", justifyContent: "center", textDecoration: "none", transition: "all 180ms ease-out" }}
-                      onMouseEnter={(e) => { const el = e.currentTarget; el.style.borderColor = C.accent; el.style.color = C.accent; el.style.transform = "translateY(-2px)"; }}
-                      onMouseLeave={(e) => { const el = e.currentTarget; el.style.borderColor = C.border; el.style.color = C.textMuted; el.style.transform = "translateY(0)"; }}>
-                      <Icon size={17} />
-                    </a>
-                  ))}
-                </div>
-              </div>
-
-              {/* right: contact form */}
-              <div>
-                {cfSent ? (
-                  <div style={{ background: `${C.accent}12`, border: `1px solid ${C.accent}40`, borderRadius: "16px", padding: "40px", textAlign: "center" }}>
-                    <CheckCircle2 size={48} color={C.accent} style={{ marginBottom: "16px" }} />
-                    <h3 style={{ color: C.text, fontSize: "20px", fontWeight: 700, margin: "0 0 8px" }}>Message sent!</h3>
-                    <p style={{ color: C.textMuted, fontSize: "15px", margin: "0 0 24px" }}>We'll get back to you within one business day.</p>
-                    <button onClick={() => { setCfSent(false); setCf({ name: "", email: "", msg: "" }); }}
-                      style={{ background: "transparent", border: `1px solid ${C.accent}60`, color: C.accent, borderRadius: "8px", padding: "8px 20px", cursor: "pointer", fontSize: "14px", fontWeight: 600, transition: "background 180ms" }}
-                      onMouseEnter={(e) => { e.currentTarget.style.background = `${C.accent}12`; }}
-                      onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; }}>
-                      Send another
-                    </button>
-                  </div>
-                ) : (
-                  <div style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: "20px", padding: "32px" }}>
-                    <h3 style={{ color: C.text, fontSize: "18px", fontWeight: 700, margin: "0 0 24px" }}>Send us a message</h3>
-
-                    {cfErr && (
-                      <div style={{ background: "#DC262618", border: "1px solid #DC262640", color: "#dc2626", borderRadius: "8px", padding: "10px 14px", fontSize: "13px", marginBottom: "16px" }}>
-                        {cfErr}
-                      </div>
-                    )}
-
-                    <form autoComplete="off" onSubmit={(e) => {
-                      e.preventDefault();
-                      if (!cf.name.trim() || !/\S+@\S+\.\S+/.test(cf.email) || cf.msg.length < 10) {
-                        setCfErr("Please fill in all fields with a valid email and at least 10 characters in your message.");
-                        return;
-                      }
-                      setCfErr("");
-                      setCfSent(true);
-                      toast.success("Message sent. We'll reply soon.");
-                    }}>
-                      {/* name + email row */}
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4" style={{ marginBottom: "16px" }}>
-                        <div>
-                          <label style={{ display: "block", color: C.textMuted, fontSize: "13px", fontWeight: 600, marginBottom: "6px" }}>Your name</label>
-                          <input value={cf.name} onChange={(e) => setCf({ ...cf, name: e.target.value })} placeholder="Abebe Kebede"
-                            style={{ width: "100%", background: C.inputBg, border: `1px solid ${C.border}`, color: C.text, borderRadius: "10px", padding: "10px 14px", fontSize: "14px", outline: "none", boxSizing: "border-box", transition: "border-color 180ms" }}
-                            onFocus={(e) => { e.currentTarget.style.borderColor = C.accent; }}
-                            onBlur={(e) => { e.currentTarget.style.borderColor = C.border; }} />
-                        </div>
-                        <div>
-                          <label style={{ display: "block", color: C.textMuted, fontSize: "13px", fontWeight: 600, marginBottom: "6px" }}>Email address</label>
-                          <input type="email" value={cf.email} onChange={(e) => setCf({ ...cf, email: e.target.value })} placeholder="you@example.com"
-                            style={{ width: "100%", background: C.inputBg, border: `1px solid ${C.border}`, color: C.text, borderRadius: "10px", padding: "10px 14px", fontSize: "14px", outline: "none", boxSizing: "border-box", transition: "border-color 180ms" }}
-                            onFocus={(e) => { e.currentTarget.style.borderColor = C.accent; }}
-                            onBlur={(e) => { e.currentTarget.style.borderColor = C.border; }} />
-                        </div>
-                      </div>
-
-                      {/* message */}
-                      <div style={{ marginBottom: "20px" }}>
-                        <label style={{ display: "block", color: C.textMuted, fontSize: "13px", fontWeight: 600, marginBottom: "6px" }}>Message</label>
-                        <textarea value={cf.msg} onChange={(e) => setCf({ ...cf, msg: e.target.value })} placeholder="Tell us how we can help…" rows={5}
-                          style={{ width: "100%", background: C.inputBg, border: `1px solid ${C.border}`, color: C.text, borderRadius: "10px", padding: "10px 14px", fontSize: "14px", outline: "none", resize: "vertical", boxSizing: "border-box", fontFamily: "Inter, sans-serif", transition: "border-color 180ms" }}
-                          onFocus={(e) => { e.currentTarget.style.borderColor = C.accent; }}
-                          onBlur={(e) => { e.currentTarget.style.borderColor = C.border; }} />
-                      </div>
-
-                      <button type="submit"
-                        style={{ width: "100%", padding: "13px", borderRadius: "10px", border: "none", background: `linear-gradient(135deg, ${C.accent}, ${C.accent2})`, color: C.btnText, fontWeight: 700, fontSize: "15px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", transition: "transform 150ms, box-shadow 150ms", boxShadow: `0 4px 16px ${C.accent}30` }}
-                        onMouseEnter={(e) => { e.currentTarget.style.transform = "translateY(-1px)"; e.currentTarget.style.boxShadow = `0 8px 24px ${C.accent}50`; }}
-                        onMouseLeave={(e) => { e.currentTarget.style.transform = "translateY(0)"; e.currentTarget.style.boxShadow = `0 4px 16px ${C.accent}30`; }}
-                        onMouseDown={(e) => { e.currentTarget.style.transform = "translateY(0)"; }}>
-                        Send message <ArrowRight size={16} />
-                      </button>
-                    </form>
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-        </section>
-      </CampusBackground>
-
-      {/* ══════════ FINAL CTA ══════════ */}
-      <CampusBackground overlayOpacity={isDark ? 0.25 : 0.15} parallax theme={theme} pageType="landing">
-        <section style={{ padding: "80px 24px", position: "relative", overflow: "hidden" }}>
-          <div style={{ maxWidth: "700px", margin: "0 auto", textAlign: "center", position: "relative" }}>
-            <SectionBadge icon={Zap} label="Get started today" C={C} />
-            <h2 style={{ color: C.text, fontSize: "clamp(2rem, 5vw, 3.5rem)", fontWeight: 700, margin: "0 0 20px", lineHeight: 1.15 }}>
-              Join thousands of{" "}
-              <span style={{ color: C.accent, textShadow: `0 0 20px ${C.accent}25` }}>students today.</span>
-            </h2>
-            <p style={{ color: C.textMuted, fontSize: "18px", lineHeight: 1.6, maxWidth: "500px", margin: "0 auto 40px" }}>
-              Sign in with your university credentials or create a free student account in under 2 minutes.
-            </p>
-            <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "16px", marginBottom: "24px" }}>
-              <Btn to="/login" C={C}>Sign in now <ArrowRight size={16} /></Btn>
-              <Btn to="/register" outline C={C}>Create student account</Btn>
-            </div>
-            <p style={{ color: C.textMuted, fontSize: "13px", margin: 0, opacity: 0.7 }}>Free · No credit card required · Instant access</p>
           </div>
         </section>
       </CampusBackground>

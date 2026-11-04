@@ -164,6 +164,15 @@
     border-color: var(--color-border);
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Stop the sticky header from covering anchor targets */
+  [id] {
+    scroll-margin-top: 80px;
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);

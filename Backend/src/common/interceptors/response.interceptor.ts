@@ -9,32 +9,49 @@ export interface Response<T> {
 }
 
 /**
- * Fields that must NEVER appear in any API response, regardless of how
- * deep they are nested in the payload.
+ * Fields that must NEVER appear in any API response.
  */
 const SENSITIVE_FIELDS = new Set(['password', 'refreshTokens', '__v']);
 
 /**
- * Recursively strip sensitive fields from any plain object or array.
- * This is a safety net — the schema's `select: false` and the hand-built
- * response objects in AuthService are the primary protection.
+ * Strip sensitive fields from the serialised payload.
+ *
+ * Strategy: serialise to a plain JSON value first (which breaks all Mongoose
+ * circular references), then do a single iterative walk — no recursion, so
+ * there is no risk of a stack overflow regardless of response depth.
  */
 function stripSensitiveFields(value: unknown): unknown {
-  if (Array.isArray(value)) {
-    return value.map(stripSensitiveFields);
+  // 1. Convert to a plain, cycle-free value via JSON round-trip.
+  //    toJSON / replacer handles Mongoose documents, Dates, etc.
+  let plain: unknown;
+  try {
+    plain = JSON.parse(JSON.stringify(value));
+  } catch {
+    // If it can't be serialised at all, return as-is — the framework will
+    // handle the serialisation error itself.
+    return value;
   }
 
-  if (value !== null && typeof value === 'object') {
-    const clean: Record<string, unknown> = {};
-    for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
-      if (!SENSITIVE_FIELDS.has(k)) {
-        clean[k] = stripSensitiveFields(v);
+  // 2. Iterative BFS/DFS to remove sensitive keys from every object node.
+  const queue: unknown[] = [plain];
+  while (queue.length > 0) {
+    const node = queue.pop();
+    if (Array.isArray(node)) {
+      for (const item of node) queue.push(item);
+    } else if (node !== null && typeof node === 'object') {
+      const obj = node as Record<string, unknown>;
+      for (const key of SENSITIVE_FIELDS) {
+        delete obj[key];
+      }
+      for (const child of Object.values(obj)) {
+        if (child !== null && typeof child === 'object') {
+          queue.push(child);
+        }
       }
     }
-    return clean;
   }
 
-  return value;
+  return plain;
 }
 
 @Injectable()

@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
 import { AppShell, type NavItem } from "@/components/app/AppShell";
-import { Avatar, Badge, Card, CardHead, Confirm, DataTable, EmptyState, Field, NativeSelect, PageHeader, SearchInput, StatCard } from "@/components/app/kit";
+import { Avatar, Badge, Card, CardHead, Confirm, DataTable, EmptyState, Field, NativeSelect, PageHeader, ProfilePicture, SearchInput, StatCard } from "@/components/app/kit";
 import { AnnouncementList, SettingsPage, TimetableGrid } from "@/components/app/shared";
 
 export const studentNav: NavItem[] = [
@@ -151,7 +151,7 @@ function Registrations() {
   const [target, setTarget] = useState<Course | null>(null);
   return (
     <>
-      <PageHeader title="My Registrations" desc="Fall 2026 semester" actions={<Button asChild><Link to="/student/$section" params={{ section: "courses" }}>Add course</Link></Button>} />
+      <PageHeader title="My Registrations" desc="Fall 2026 semester" actions={<Button asChild><Link to="/student/$section" params={{ section: "courses" }}>Browse course</Link></Button>} />
       <Card className="mb-6 p-5">
         <div className="flex items-center justify-between text-sm"><span className="font-semibold">Credit hours used</span><span className="text-muted-foreground">{st.credits} of {st.settings.creditLimit}</span></div>
         <Progress value={(st.credits / st.settings.creditLimit) * 100} className="mt-3 h-2" />
@@ -216,7 +216,7 @@ function Profile() {
       <PageHeader title="Profile" />
       <div className="grid gap-6 lg:grid-cols-3">
         <Card className="p-6 text-center">
-          <Avatar name={st.me.name} className="mx-auto size-20 text-xl" />
+          <ProfilePicture name={st.me.name} email={st.me.email} />
           <p className="mt-4 font-semibold">{st.me.name}</p><p className="text-xs text-muted-foreground">{st.me.email}</p>
           <div className="mt-4 space-y-2 text-left text-sm">
             {[["Student ID", st.me.id], ["Department", st.dept(st.me.deptId)?.name], ["Academic year", `Year ${st.me.year}`]].map(([k, v]) => <div key={k} className="flex justify-between border-t pt-2"><span className="text-muted-foreground">{k}</span><span className="font-medium">{v}</span></div>)}

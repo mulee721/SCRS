@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight, Inbox, Search, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useAvatar } from "@/lib/useAvatar";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -91,9 +92,80 @@ export function SearchInput({ value, onChange, placeholder = "Search…", classN
   );
 }
 
-export function Avatar({ name, className }: { name: string; className?: string }) {
+export function Avatar({ name, email, className }: { name: string; email?: string; className?: string }) {
+  const { avatarUrl } = useAvatar(email);
   const init = name.replace(/^(Dr\.|Mr\.|Ms\.)\s*/, "").split(" ").map((p) => p[0]).slice(0, 2).join("");
-  return <span className={cn("grid size-9 shrink-0 place-items-center rounded-full bg-primary/12 text-xs font-bold text-primary", className)}>{init}</span>;
+  if (avatarUrl) {
+    return (
+      <img
+        src={avatarUrl}
+        alt={name}
+        className={cn("shrink-0 rounded-full object-cover", className ?? "size-9")}
+      />
+    );
+  }
+  return (
+    <span className={cn("grid shrink-0 place-items-center rounded-full bg-primary/12 text-xs font-bold text-primary", className ?? "size-9")}>
+      {init}
+    </span>
+  );
+}
+
+/**
+ * ProfilePicture — shows the avatar with a camera-icon overlay that opens
+ * the file picker on click, plus a "Remove" button when a photo exists.
+ */
+export function ProfilePicture({ name, email, size = "size-24" }: { name: string; email: string; size?: string }) {
+  const { avatarUrl, pickAvatar, clearAvatar } = useAvatar(email);
+  const init = name.replace(/^(Dr\.|Mr\.|Ms\.)\s*/, "").split(" ").map((p) => p[0]).slice(0, 2).join("");
+  return (
+    <div className="flex flex-col items-center gap-3">
+      <button
+        type="button"
+        onClick={pickAvatar}
+        aria-label="Change profile picture"
+        className="group relative shrink-0 cursor-pointer rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
+      >
+        {avatarUrl ? (
+          <img
+            src={avatarUrl}
+            alt={name}
+            className={cn("rounded-full object-cover ring-2 ring-primary/20 transition-opacity group-hover:opacity-80", size)}
+          />
+        ) : (
+          <span className={cn("grid place-items-center rounded-full bg-primary/12 text-2xl font-bold text-primary ring-2 ring-primary/20 transition-opacity group-hover:opacity-80", size)}>
+            {init}
+          </span>
+        )}
+        {/* camera overlay */}
+        <span className="absolute inset-0 flex items-center justify-center rounded-full bg-black/40 opacity-0 transition-opacity group-hover:opacity-100">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-6">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+            <circle cx="12" cy="13" r="4" />
+          </svg>
+        </span>
+      </button>
+      <div className="flex gap-2">
+        <button
+          type="button"
+          onClick={pickAvatar}
+          className="rounded-md border border-input bg-background px-3 py-1.5 text-xs font-medium text-foreground shadow-xs transition-colors hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
+        >
+          {avatarUrl ? "Change photo" : "Upload photo"}
+        </button>
+        {avatarUrl && (
+          <button
+            type="button"
+            onClick={clearAvatar}
+            className="rounded-md border border-input bg-background px-3 py-1.5 text-xs font-medium text-destructive shadow-xs transition-colors hover:bg-destructive/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
+          >
+            Remove
+          </button>
+        )}
+      </div>
+      <p className="text-[11px] text-muted-foreground">JPG, PNG, WebP or GIF · max 4 MB</p>
+    </div>
+  );
 }
 
 export interface Column<T> { key: string; header: string; cell: (row: T) => ReactNode; className?: string }

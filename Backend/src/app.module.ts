@@ -19,6 +19,7 @@ import { GradesModule } from './grades/grades.module';
 import { AnnouncementsModule } from './announcements/announcements.module';
 import { NotificationsModule } from './notifications/notifications.module';
 import { ReportsModule } from './reports/reports.module';
+import { ContactModule } from './contact/contact.module';
 
 // Config
 import { validateEnv } from './config/env.validation';
@@ -69,6 +70,7 @@ import { ResponseInterceptor } from './common/interceptors/response.interceptor'
     AnnouncementsModule,
     NotificationsModule,
     ReportsModule,
+    ContactModule,
   ],
   controllers: [AppController],
   providers: [

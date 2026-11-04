@@ -226,7 +226,7 @@ function Home() {
                 <div style={{ position: "absolute", inset: 0, background: `radial-gradient(circle at 60% 40%, ${C.accent}15 0%, transparent 65%)`, borderRadius: "24px", zIndex: 0 }} />
 
                 {/* Upper Image Area (Students) */}
-                <div className="animate-slide-right" style={{ position: "relative", zIndex: 2, width: "100%", height: "280px", marginBottom: "20px", marginRight: "40px" }}>
+                <div className="animate-slide-right" style={{ position: "relative", zIndex: 2, width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center" }}>
                   <div style={{
                     width: "100%", height: "100%", borderRadius: "20px", border: `2px solid ${C.border}`,
                     background: isDark ? "linear-gradient(135deg, #1a3a4a, #0f2a3a)" : "linear-gradient(135deg, #e0f7fa, #b3e5fc)",
@@ -234,51 +234,7 @@ function Home() {
                     position: "relative", overflow: "hidden"
                   }}>
                     <div style={{ position: "absolute", inset: 0, background: isDark ? "linear-gradient(135deg, rgba(8,145,178,0.1) 0%, rgba(6,182,212,0.05) 100%)" : "linear-gradient(135deg, rgba(8,145,178,0.08) 0%, rgba(6,182,212,0.04) 100%)" }} />
-                    <div style={{ textAlign: "center", color: C.accent, fontSize: "80px", opacity: 0.3, zIndex: 1 }}>🎓</div>
-                  </div>
-                </div>
-
-                {/* Lower Dashboard Card */}
-                <div className="animate-slide-right" style={{ position: "relative", zIndex: 3, width: "100%", height: "280px", marginLeft: "40px", animationDelay: "0.1s" }}>
-                  <div style={{
-                    width: "100%", height: "100%", borderRadius: "20px", border: `2px solid ${C.cardBorder}`,
-                    background: C.cardSolid, boxShadow: `0 20px 60px ${isDark ? "rgba(0,0,0,0.4)" : "rgba(0,0,0,0.12)"}`,
-                    overflow: "hidden", display: "flex", flexDirection: "column"
-                  }}>
-                    {/* Browser Bar */}
-                    <div style={{ background: isDark ? "#0a1420" : "#f5f5f5", padding: "12px 16px", display: "flex", alignItems: "center", gap: "8px", borderBottom: `1px solid ${C.border}` }}>
-                      <div style={{ display: "flex", gap: "6px" }}>
-                        {["#ff5f57", "#febc2e", "#28c840"].map((col) => <div key={col} style={{ width: "12px", height: "12px", borderRadius: "50%", background: col }} />)}
-                      </div>
-                      <div style={{ flex: 1, marginLeft: "8px", fontSize: "12px", color: C.textMuted, fontWeight: 500 }}>scrs.university.edu</div>
-                    </div>
-
-                    {/* Dashboard Content */}
-                    <div style={{ flex: 1, padding: "20px", overflow: "hidden", display: "flex", flexDirection: "column" }}>
-                      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px", marginBottom: "16px" }}>
-                        {[
-                          { label: "Registered", val: "4", col: C.accent },
-                          { label: "Credits", val: "15", col: "#0891b2" },
-                          { label: "GPA", val: "3.7", col: "#b91c1c" },
-                          { label: "Alerts", val: "2", col: "#15803d" },
-                        ].map(({ label, val, col }) => (
-                          <div key={label} style={{ background: `${col}12`, border: `1px solid ${col}30`, borderRadius: "12px", padding: "14px", textAlign: "center" }}>
-                            <p style={{ color: col, fontSize: "20px", fontWeight: 800, margin: 0, fontFamily: "Plus Jakarta Sans, sans-serif" }}>{val}</p>
-                            <p style={{ color: C.textMuted, fontSize: "12px", fontWeight: 600, margin: "4px 0 0" }}>{label}</p>
-                          </div>
-                        ))}
-                      </div>
-
-                      {/* Schedule Preview */}
-                      <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: "8px" }}>
-                        {["CS101 · Mon 10:00", "CS201 · Tue 14:00"].map((course) => (
-                          <div key={course} style={{ background: `${C.accent}10`, border: `1px solid ${C.accent}30`, borderRadius: "10px", padding: "10px 12px", display: "flex", alignItems: "center", gap: "8px", fontSize: "13px", color: C.textMuted }}>
-                            <div style={{ width: "6px", height: "6px", borderRadius: "50%", background: C.accent, flexShrink: 0 }} />
-                            {course}
-                          </div>
-                        ))}
-                      </div>
-                    </div>
+                    <div style={{ textAlign: "center", color: C.accent, fontSize: "120px", opacity: 0.4, zIndex: 1, lineHeight: 1 }}>🎓</div>
                   </div>
                 </div>
               </div>

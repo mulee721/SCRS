@@ -242,7 +242,7 @@ function Home() {
                   }}>
                     {/* Image using img tag for better visibility */}
                     <img 
-                      src="/logo.png" 
+                      src="/land.jpg" 
                       alt="Hero Students" 
                       style={{
                         position: "absolute",
@@ -250,12 +250,17 @@ function Home() {
                         width: "100%",
                         height: "100%",
                         objectFit: "cover",
-                        borderRadius: "20px"
+                        borderRadius: "20px",
+                        zIndex: 1
+                      }}
+                      onError={(e) => {
+                        // Fallback if image fails to load
+                        (e.target as HTMLImageElement).style.display = "none";
                       }}
                     />
                     
                     {/* Dark Overlay */}
-                    <div style={{ position: "absolute", inset: 0, background: isDark ? "linear-gradient(135deg, rgba(8,145,178,0.2) 0%, rgba(6,182,212,0.1) 100%)" : "linear-gradient(135deg, rgba(8,145,178,0.1) 0%, rgba(6,182,212,0.05) 100%)", borderRadius: "20px" }} />
+                    <div style={{ position: "absolute", inset: 0, background: isDark ? "linear-gradient(135deg, rgba(8,145,178,0.2) 0%, rgba(6,182,212,0.1) 100%)" : "linear-gradient(135deg, rgba(8,145,178,0.1) 0%, rgba(6,182,212,0.05) 100%)", borderRadius: "20px", zIndex: 2 }} />
                     
                     {/* Content - Clean overlay */}
                   </div>

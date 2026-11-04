@@ -25,18 +25,18 @@ export const Route = createFileRoute("/")({
 /* ── theme-aware palette ── */
 function getColors(isDark: boolean) {
   return {
-    bg:          isDark ? "#0b1626"                : "#f8fbff",
-    card:        isDark ? "rgba(255,255,255,0.04)" : "rgba(0,0,0,0.03)",
+    bg:          isDark ? "#0b1626"                : "#ffffff",
+    card:        isDark ? "rgba(255,255,255,0.04)" : "#ffffff",
     cardSolid:   isDark ? "#13243a"               : "#ffffff",
-    cardBorder:  isDark ? "rgba(255,255,255,0.10)" : "rgba(0,0,0,0.08)",
+    cardBorder:  isDark ? "rgba(255,255,255,0.10)" : "#e2e8f0",
     accent:      isDark ? "#00e5ff" : "#0891b2",
     accent2:     isDark ? "#00bfd4" : "#06b6d4",
     labelAccent: isDark ? "#00e5ff" : "#0e7490",
-    border:      isDark ? "rgba(255,255,255,0.10)" : "rgba(0,0,0,0.08)",
-    text:        isDark ? "#ffffff" : "#0f172a",
+    border:      isDark ? "rgba(255,255,255,0.10)" : "#e2e8f0",
+    text:        isDark ? "#ffffff" : "#334155",
     textMuted:   isDark ? "#cbd5e1" : "#475569",
-    sectionBg:   isDark ? "rgba(15,31,53,0.5)" : "rgba(255,255,255,0.65)",
-    inputBg:     isDark ? "rgba(255,255,255,0.06)" : "rgba(255,255,255,0.9)",
+    sectionBg:   isDark ? "rgba(15,31,53,0.5)" : "#f8fafc",
+    inputBg:     isDark ? "rgba(255,255,255,0.06)" : "#ffffff",
     btnText:     isDark ? "#0b1626" : "#ffffff",
   };
 }
@@ -97,16 +97,16 @@ function Btn({ to, children, outline, C }: { to: string; children: ReactNode; ou
           padding: "12px 28px", borderRadius: "10px", fontWeight: 700,
           fontSize: "15px", cursor: "pointer", transition: "all 200ms ease-out",
           ...(outline
-            ? { background: "transparent", border: `1.5px solid ${C.accent}80`, color: C.accent }
-            : { background: `linear-gradient(135deg, ${C.accent}, ${C.accent2})`, border: "none", color: C.btnText, boxShadow: `0 6px 24px ${C.accent}40` }),
+            ? { background: "transparent", border: `1.5px solid ${C.labelAccent}`, color: C.labelAccent }
+            : { background: `linear-gradient(135deg, ${C.accent}, ${C.accent2})`, border: "none", color: C.btnText, boxShadow: `0 4px 12px ${C.accent}40` }),
         }}
         onMouseEnter={(e) => {
-          if (outline) e.currentTarget.style.background = `${C.accent}12`;
-          else { e.currentTarget.style.transform = "translateY(-1px)"; e.currentTarget.style.boxShadow = `0 8px 28px ${C.accent}60`; }
+          if (outline) e.currentTarget.style.background = `${C.labelAccent}10`;
+          else { e.currentTarget.style.transform = "translateY(-1px)"; e.currentTarget.style.boxShadow = `0 6px 18px ${C.accent}50`; }
         }}
         onMouseLeave={(e) => {
           if (outline) e.currentTarget.style.background = "transparent";
-          else { e.currentTarget.style.transform = "translateY(0)"; e.currentTarget.style.boxShadow = `0 6px 24px ${C.accent}40`; }
+          else { e.currentTarget.style.transform = "translateY(0)"; e.currentTarget.style.boxShadow = `0 4px 12px ${C.accent}40`; }
         }}
         onMouseDown={(e) => { e.currentTarget.style.transform = "translateY(0)"; }}
       >
@@ -120,7 +120,7 @@ function SectionBadge({ icon: Icon, label, C }: { icon: typeof Zap; label: strin
   return (
     <div style={{ display: "inline-flex", alignItems: "center", gap: "6px", background: `${C.accent}15`, border: `1px solid ${C.accent}35`, borderRadius: "100px", padding: "5px 16px", marginBottom: "16px" }}>
       <Icon size={12} color={C.accent} />
-      <span style={{ color: C.accent, fontSize: "12px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "1.5px" }}>{label}</span>
+      <span style={{ color: C.accent, fontSize: "13px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "1.5px" }}>{label}</span>
     </div>
   );
 }
@@ -149,7 +149,7 @@ function Home() {
               <div style={{ position: "relative", zIndex: 10 }}>
                 <div className="animate-slide-down" style={{ display: "inline-flex", alignItems: "center", gap: "8px", background: `${C.accent}15`, border: `1px solid ${C.accent}35`, borderRadius: "100px", padding: "6px 18px", marginBottom: "24px" }}>
                   <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: C.accent, boxShadow: `0 0 8px ${C.accent}`, display: "inline-block" }} />
-                  <span style={{ color: C.labelAccent, fontSize: "13px", fontWeight: 600 }}>The University · 2026</span>
+                  <span style={{ color: C.labelAccent, fontSize: "12px", fontWeight: 600 }}>The University · Final-year IT project</span>
                 </div>
 
                 <h1 className="animate-fade-up" style={{ color: C.text, fontSize: "clamp(2.5rem, 5vw, 4.25rem)", fontWeight: 700, lineHeight: 1.1, letterSpacing: "-0.02em", margin: "0 0 20px", animationDelay: "0.1s" }}>
@@ -167,14 +167,7 @@ function Home() {
                 </div>
 
                 <div className="animate-fade-up" style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "28px", animationDelay: "0.4s" }}>
-                  <div style={{ display: "flex" }}>
-                    {Array.from({ length: SOCIAL_PROOF.avatarCount }).map((_, i) => (
-                      <div key={i} style={{ width: "32px", height: "32px", borderRadius: "50%", background: `${C.accent}20`, border: `2px solid ${C.bg}`, display: "flex", alignItems: "center", justifyContent: "center", color: C.accent, fontWeight: 700, fontSize: "12px", marginLeft: i === 0 ? 0 : "-8px", fontFamily: "Plus Jakarta Sans, sans-serif" }}>
-                        {avatarLetters[i]}
-                      </div>
-                    ))}
-                  </div>
-                  <span style={{ color: C.textMuted, fontSize: "14px" }}>{SOCIAL_PROOF.text}</span>
+                  <span style={{ color: C.textMuted, fontSize: "14px" }}>Built for students, lecturers and administrators</span>
                 </div>
 
                 <div className="animate-fade-up grid grid-cols-1 sm:grid-cols-2 gap-3" style={{ animationDelay: "0.5s" }}>
@@ -203,11 +196,11 @@ function Home() {
                       </div>
                       <div style={{ background: C.bg, padding: "20px" }}>
                         <div style={{ display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: "10px", marginBottom: "16px" }}>
-                          {[{ label: "Registered", val: "4", col: C.accent }, { label: "Credits", val: "15", col: "#60a5fa" }, { label: "GPA", val: "3.7", col: "#a78bfa" }, { label: "Alerts", val: "2", col: "#34d399" }].map(({ label, val, col }) => (
+                          {[{ label: "Registered", val: "4", col: C.accent }, { label: "Credits", val: "15", col: "#0891b2" }, { label: "GPA", val: "3.7", col: "#b91c1c" }, { label: "Alerts", val: "2", col: "#15803d" }].map(({ label, val, col }) => (
                             <div key={label} style={{ background: C.card, border: `1px solid ${C.cardBorder}`, borderRadius: "10px", padding: "14px" }}>
                               <div style={{ width: "6px", height: "6px", borderRadius: "50%", background: col, marginBottom: "8px" }} />
                               <p style={{ color: col, fontSize: "22px", fontWeight: 700, margin: "0 0 2px", fontFamily: "Plus Jakarta Sans, sans-serif" }}>{val}</p>
-                              <p style={{ color: C.textMuted, fontSize: "12px", margin: 0 }}>{label}</p>
+                              <p style={{ color: C.textMuted, fontSize: "14px", margin: 0 }}>{label}</p>
                             </div>
                           ))}
                         </div>

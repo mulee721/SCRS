@@ -74,22 +74,24 @@ function SocialLink({ href, label, icon, accent, border }: {
 /* ── theme-aware palette ── */
 function getColors(isDark: boolean) {
   return {
-    bg:           isDark ? "#0b1626"                : "#f8fbff",
-    headerBg:     isDark ? "rgba(11,22,38,0.85)"    : "rgba(248,251,255,0.85)",
+    bg:           isDark ? "#0b1626"                : "#ffffff",
+    headerBg:     isDark ? "rgba(11,22,38,0.85)"    : "#ffffff",
     accent:       isDark ? "#00e5ff"                : "#0891b2",
     accent2:      isDark ? "#00bfd4"                : "#06b6d4",
     accentBg:     isDark ? "rgba(0,229,255,0.08)"   : "rgba(8,145,178,0.08)",
-    headerBorder: isDark ? "rgba(255,255,255,0.10)" : "rgba(0,0,0,0.08)",
+    headerBorder: isDark ? "rgba(255,255,255,0.10)" : "#e2e8f0",
     footerBorder: isDark ? "rgba(255,255,255,0.10)" : "rgba(0,0,0,0.08)",
-    text:         isDark ? "#ffffff"                : "#0f172a",
-    textMuted:    isDark ? "#cbd5e1"                : "#64748b",
+    text:         isDark ? "#ffffff"                : "#334155",
+    textMuted:    isDark ? "#cbd5e1"                : "#475569",
     muted:        isDark ? "#cbd5e1"                : "#475569",
-    toggleBorder: isDark ? "rgba(255,255,255,0.15)" : "#d1d5db",
-    footer:       isDark ? "#080f1a"                : "#f0f4f8",
+    toggleBorder: isDark ? "rgba(255,255,255,0.15)" : "#cbd5e1",
+    footer:       isDark ? "#080f1a"                : "#f8fafc",
     btnText:      isDark ? "#0b1626"                : "#ffffff",
-    inputBg:      isDark ? "rgba(255,255,255,0.06)" : "rgba(255,255,255,0.9)",
-    border:       isDark ? "rgba(255,255,255,0.10)" : "rgba(0,0,0,0.08)",
-    card:         isDark ? "rgba(255,255,255,0.04)" : "rgba(0,0,0,0.03)",
+    inputBg:      isDark ? "rgba(255,255,255,0.06)" : "#ffffff",
+    border:       isDark ? "rgba(255,255,255,0.10)" : "#e2e8f0",
+    card:         isDark ? "rgba(255,255,255,0.04)" : "#ffffff",
+    labelAccent:  isDark ? "#00e5ff"                : "#0e7490",
+    buttonText:   isDark ? "#ffffff"                : "#0e7490",
   };
 }
 
@@ -178,10 +180,9 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           zIndex:               50,
           background:           C.headerBg,
           borderBottom:         `1px solid ${C.headerBorder}`,
-          backdropFilter:       "blur(16px)",
-          WebkitBackdropFilter: "blur(16px)",
+          height:               "64px",
           boxShadow:            scrolled
-            ? `0 4px 20px ${isDark ? "rgba(0,0,0,0.30)" : "rgba(0,0,0,0.06)"}`
+            ? `0 1px 3px ${isDark ? "rgba(0,0,0,0.12)" : "rgba(0,0,0,0.06)"}`
             : "none",
           transition: "box-shadow 200ms ease-out",
         }}
@@ -389,7 +390,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               {
                 icon: Mail,
                 title: "Email",
-                value: "registrar@scrs.edu",
+                value: "registrar@scrs.edu.et",
                 desc: "For general inquiries and support",
                 action: "Send email",
                 href: "mailto:registrar@scrs.edu",

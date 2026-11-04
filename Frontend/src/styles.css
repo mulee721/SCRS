@@ -292,7 +292,8 @@
   width:  44px;
   height: 44px;
 }
-.site-icon-btn:hover {
+.site-icon-btn:hover,
+.site-icon-btn:focus-visible {
   border-color: var(--btn-accent);
   color:        var(--btn-accent);
   transform:    scale(1.05);

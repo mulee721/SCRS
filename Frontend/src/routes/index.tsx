@@ -241,7 +241,8 @@ function Home() {
                     overflow: "hidden",
                     backgroundSize: "cover", 
                     backgroundPosition: "center",
-                    backgroundImage: `url('/university-campus-bg.svg')`
+                    backgroundImage: `url('/logo.png')`,
+                    backgroundRepeat: "no-repeat"
                   }}>
                     {/* Dark Overlay */}
                     <div style={{ position: "absolute", inset: 0, background: isDark ? "linear-gradient(135deg, rgba(8,145,178,0.2) 0%, rgba(6,182,212,0.1) 100%)" : "linear-gradient(135deg, rgba(8,145,178,0.1) 0%, rgba(6,182,212,0.05) 100%)" }} />

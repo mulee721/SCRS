@@ -225,7 +225,7 @@ function Home() {
                 {/* Gradient Background */}
                 <div style={{ position: "absolute", inset: 0, background: `radial-gradient(circle at 60% 40%, ${C.accent}15 0%, transparent 65%)`, borderRadius: "24px", zIndex: 0 }} />
 
-                {/* Upper Image Area (Students) */}
+                {/* Image Area with Students */}
                 <div className="animate-slide-right" style={{ position: "relative", zIndex: 2, width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center" }}>
                   <div style={{
                     width: "100%", height: "100%", borderRadius: "20px", border: `2px solid ${C.border}`,
@@ -234,7 +234,30 @@ function Home() {
                     position: "relative", overflow: "hidden"
                   }}>
                     <div style={{ position: "absolute", inset: 0, background: isDark ? "linear-gradient(135deg, rgba(8,145,178,0.1) 0%, rgba(6,182,212,0.05) 100%)" : "linear-gradient(135deg, rgba(8,145,178,0.08) 0%, rgba(6,182,212,0.04) 100%)" }} />
-                    <div style={{ textAlign: "center", color: C.accent, fontSize: "120px", opacity: 0.4, zIndex: 1, lineHeight: 1 }}>🎓</div>
+                    
+                    {/* Students Group */}
+                    <div style={{ position: "relative", zIndex: 2, display: "flex", alignItems: "flex-end", justifyContent: "center", gap: "-16px", height: "320px" }}>
+                      {/* Student 1 */}
+                      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", transform: "translateY(20px)" }}>
+                        <div style={{ width: "60px", height: "60px", borderRadius: "50%", background: `linear-gradient(135deg, #FFB6C1, #FFC0CB)`, border: `2px solid ${C.accent}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "28px", marginBottom: "8px" }}>👩</div>
+                        <div style={{ width: "50px", height: "70px", background: `linear-gradient(135deg, #4a5568, #2d3748)`, borderRadius: "8px" }} />
+                      </div>
+
+                      {/* Student 2 (Center - highlighted) */}
+                      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", marginBottom: "40px", zIndex: 10 }}>
+                        <div style={{ width: "72px", height: "72px", borderRadius: "50%", background: `linear-gradient(135deg, #87CEEB, #B0E0E6)`, border: `3px solid ${C.accent}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "32px", marginBottom: "10px", boxShadow: `0 8px 24px ${C.accent}40` }}>🧑</div>
+                        <div style={{ width: "60px", height: "80px", background: `linear-gradient(135deg, #3b82f6, #1e40af)`, borderRadius: "10px" }} />
+                      </div>
+
+                      {/* Student 3 */}
+                      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", transform: "translateY(20px)" }}>
+                        <div style={{ width: "60px", height: "60px", borderRadius: "50%", background: `linear-gradient(135deg, #D2B48C, #DEB887)`, border: `2px solid ${C.accent}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "28px", marginBottom: "8px" }}>👨</div>
+                        <div style={{ width: "50px", height: "70px", background: `linear-gradient(135deg, #4a5568, #2d3748)`, borderRadius: "8px" }} />
+                      </div>
+                    </div>
+
+                    {/* Graduation Cap */}
+                    <div style={{ position: "absolute", top: "60px", right: "80px", fontSize: "48px", opacity: 0.6, animation: "float 6s ease-in-out infinite" }}>🎓</div>
                   </div>
                 </div>
               </div>

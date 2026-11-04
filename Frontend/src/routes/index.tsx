@@ -247,39 +247,7 @@ function Home() {
                     {/* Dark Overlay */}
                     <div style={{ position: "absolute", inset: 0, background: isDark ? "linear-gradient(135deg, rgba(8,145,178,0.2) 0%, rgba(6,182,212,0.1) 100%)" : "linear-gradient(135deg, rgba(8,145,178,0.1) 0%, rgba(6,182,212,0.05) 100%)" }} />
                     
-                    {/* Content - Students Illustration */}
-                    <div style={{ position: "relative", zIndex: 2, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", height: "100%", width: "100%", textAlign: "center" }}>
-                      {/* Main Title */}
-                      <h3 style={{ color: C.text, fontSize: "28px", fontWeight: 800, margin: "0 0 20px", zIndex: 10, position: "relative" }}>
-                        Meet Our Students
-                      </h3>
-
-                      {/* Students Group Visualization */}
-                      <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "center", gap: "-12px", position: "relative", marginBottom: "30px" }}>
-                        {/* Student 1 */}
-                        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", transform: "translateY(16px)" }}>
-                          <div style={{ width: "52px", height: "52px", borderRadius: "50%", background: `linear-gradient(135deg, #FFB6C1, #FFC0CB)`, border: `2px solid ${C.accent}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "24px", marginBottom: "4px" }}>👩</div>
-                          <div style={{ width: "44px", height: "60px", background: `linear-gradient(135deg, #4a5568, #2d3748)`, borderRadius: "6px" }} />
-                        </div>
-
-                        {/* Student 2 (Center - highlighted) */}
-                        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", marginBottom: "24px", zIndex: 10 }}>
-                          <div style={{ width: "64px", height: "64px", borderRadius: "50%", background: `linear-gradient(135deg, #87CEEB, #B0E0E6)`, border: `3px solid ${C.accent}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "28px", marginBottom: "6px", boxShadow: `0 8px 24px ${C.accent}40` }}>🧑</div>
-                          <div style={{ width: "54px", height: "72px", background: `linear-gradient(135deg, #3b82f6, #1e40af)`, borderRadius: "8px" }} />
-                        </div>
-
-                        {/* Student 3 */}
-                        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", transform: "translateY(16px)" }}>
-                          <div style={{ width: "52px", height: "52px", borderRadius: "50%", background: `linear-gradient(135deg, #D2B48C, #DEB887)`, border: `2px solid ${C.accent}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "24px", marginBottom: "4px" }}>👨</div>
-                          <div style={{ width: "44px", height: "60px", background: `linear-gradient(135deg, #4a5568, #2d3748)`, borderRadius: "6px" }} />
-                        </div>
-                      </div>
-
-                      {/* Subtitle */}
-                      <p style={{ color: C.textMuted, fontSize: "16px", fontWeight: 600, margin: 0, position: "relative", zIndex: 10 }}>
-                        Ready to register courses
-                      </p>
-                    </div>
+                    {/* Content - Clean overlay */}
                   </div>
                 </div>
               </div>

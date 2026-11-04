@@ -36,7 +36,7 @@ export const SOCIAL_LINKS = {
 /** Contact details shown in the footer and Contact section. */
 export const CONTACT_INFO = {
   email:       "registrar@scrs.edu",
-  location:    "Jimma University, Jimma, Ethiopia",
+  location:    "The University",
   officeHours: "Mon – Fri, 8 am – 5 pm EAT",
 } as const;
 

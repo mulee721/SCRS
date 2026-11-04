@@ -16,7 +16,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "SCRS – Student Course Registration System" },
-      { name: "description", content: "Register for courses, view timetables and track grades at Jimma University." },
+      { name: "description", content: "Register for courses, view timetables and track grades at the University." },
     ],
   }),
   component: Home,
@@ -81,7 +81,7 @@ const testimonials = [
 const avatarLetters = ["H", "R", "M", "A"];
 
 const teamMembers = [
-  { name: "Prof. Abebe Girma",    role: "Rector, Jimma University",        ini: "AG" },
+  { name: "Prof. Abebe Girma",    role: "Rector, The University",        ini: "AG" },
   { name: "Dr. Sara Tadesse",     role: "Academic Registrar",              ini: "ST" },
   { name: "Mulugeta Kebede",      role: "Lead Engineer",                   ini: "MK" },
   { name: "Tigist Haile",         role: "UX & Product Design",             ini: "TH" },
@@ -149,7 +149,7 @@ function Home() {
               <div style={{ position: "relative", zIndex: 10 }}>
                 <div className="animate-slide-down" style={{ display: "inline-flex", alignItems: "center", gap: "8px", background: `${C.accent}15`, border: `1px solid ${C.accent}35`, borderRadius: "100px", padding: "6px 18px", marginBottom: "24px" }}>
                   <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: C.accent, boxShadow: `0 0 8px ${C.accent}`, display: "inline-block" }} />
-                  <span style={{ color: C.labelAccent, fontSize: "13px", fontWeight: 600 }}>Jimma University · 2026</span>
+                  <span style={{ color: C.labelAccent, fontSize: "13px", fontWeight: 600 }}>The University · 2026</span>
                 </div>
 
                 <h1 className="animate-fade-up" style={{ color: C.text, fontSize: "clamp(2.5rem, 5vw, 4.25rem)", fontWeight: 700, lineHeight: 1.1, letterSpacing: "-0.02em", margin: "0 0 20px", animationDelay: "0.1s" }}>
@@ -251,7 +251,7 @@ function Home() {
               <div>
                 <SectionBadge icon={GraduationCap} label="About SCRS" C={C} />
                 <h2 style={{ color: C.text, fontSize: "clamp(1.75rem, 4vw, 2.625rem)", fontWeight: 700, margin: "0 0 20px", lineHeight: 1.2 }}>
-                  Built for Jimma University
+                  Built for The University
                 </h2>
                 <p style={{ color: C.textMuted, fontSize: "16px", lineHeight: 1.75, margin: "0 0 16px" }}>
                   SCRS replaces paper forms and long registrar queues with a single online platform. Students register for courses with automatic credit-limit and timetable-conflict checks, lecturers manage their classes and grades, and administrators oversee semesters, departments and reports.

@@ -9,7 +9,7 @@ import {
 import { useTheme } from "@/lib/ThemeContext";
 
 /* ── single place to change the university name ── */
-const UNIVERSITY_NAME = "Jimma University";
+const UNIVERSITY_NAME = "University";
 
 /* ─────────────────────────────────────────────────────────
    Nav links — hash anchors for single-page sections
@@ -397,8 +397,8 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               {
                 icon: MapPin,
                 title: "Location",
-                value: "Jimma University",
-                desc: "Jimma, Ethiopia",
+                value: "The University",
+                desc: "Main Campus",
                 action: "View on map",
                 href: "#",
               },

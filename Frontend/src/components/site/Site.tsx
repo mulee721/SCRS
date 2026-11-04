@@ -512,7 +512,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                       {label}
                     </a>
                   </li>
-                ))}\n              </ul>
+                ))}\n                </ul>
             </div>
 
             {/* Portals Column */}
@@ -540,7 +540,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                       {label}
                     </a>
                   </li>
-                ))}\n              </ul>
+                ))}\n                </ul>
             </div>
 
             {/* Support Column */}
@@ -568,7 +568,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                       {label}
                     </a>
                   </li>
-                ))}\n              </ul>
+                ))}\n                </ul>
             </div>
           </div>
 

@@ -238,14 +238,24 @@ function Home() {
                     justifyContent: "center", 
                     boxShadow: `0 20px 60px ${isDark ? "rgba(0,0,0,0.3)" : "rgba(0,0,0,0.1)"}`,
                     position: "relative", 
-                    overflow: "hidden",
-                    backgroundSize: "cover", 
-                    backgroundPosition: "center",
-                    backgroundImage: `url('/logo.png')`,
-                    backgroundRepeat: "no-repeat"
+                    overflow: "hidden"
                   }}>
+                    {/* Image using img tag for better visibility */}
+                    <img 
+                      src="/logo.png" 
+                      alt="Hero Students" 
+                      style={{
+                        position: "absolute",
+                        inset: 0,
+                        width: "100%",
+                        height: "100%",
+                        objectFit: "cover",
+                        borderRadius: "20px"
+                      }}
+                    />
+                    
                     {/* Dark Overlay */}
-                    <div style={{ position: "absolute", inset: 0, background: isDark ? "linear-gradient(135deg, rgba(8,145,178,0.2) 0%, rgba(6,182,212,0.1) 100%)" : "linear-gradient(135deg, rgba(8,145,178,0.1) 0%, rgba(6,182,212,0.05) 100%)" }} />
+                    <div style={{ position: "absolute", inset: 0, background: isDark ? "linear-gradient(135deg, rgba(8,145,178,0.2) 0%, rgba(6,182,212,0.1) 100%)" : "linear-gradient(135deg, rgba(8,145,178,0.1) 0%, rgba(6,182,212,0.05) 100%)", borderRadius: "20px" }} />
                     
                     {/* Content - Clean overlay */}
                   </div>

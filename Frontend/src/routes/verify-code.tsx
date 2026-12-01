@@ -44,7 +44,8 @@ function VerifyCode() {
 
     setLoading(true);
     try {
-      const res = await fetch("http://localhost:3000/api/v1/auth/verify-reset-code", {
+      const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:3000/api/v1";
+      const res = await fetch(`${API_URL}/auth/verify-reset-code`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, code }),

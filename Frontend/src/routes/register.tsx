@@ -68,7 +68,8 @@ function Register() {
 
   /* ── fetch depts — unchanged ── */
   useEffect(() => {
-    fetch("http://localhost:3000/api/v1/departments")
+    const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:3000/api/v1";
+    fetch(`${API_URL}/departments`)
       .then((r) => { if (!r.ok) throw new Error(); return r.json(); })
       .then((json) => {
         const list: Dept[] = Array.isArray(json.data) ? json.data : [];

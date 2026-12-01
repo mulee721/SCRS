@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { Eye, EyeOff, Loader2, GraduationCap, Mail, Lock, CheckCircle2 } from "lucide-react";
+import { Eye, EyeOff, Loader2, Users, Mail, Lock, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
 import { useStore } from "@/lib/store";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -123,8 +123,8 @@ function Login() {
           {/* content */}
           <div style={{ position: "relative", zIndex: 1, padding: "60px 48px", display: "flex", flexDirection: "column", justifyContent: "center", maxWidth: "480px" }}>
             <Link to="/" style={{ display: "inline-flex", alignItems: "center", gap: "10px", textDecoration: "none", marginBottom: "48px" }}>
-              <div style={{ width: "40px", height: "40px", borderRadius: "10px", background: `${C.accent}20`, border: `1.5px solid ${C.accent}40`, display: "flex", alignItems: "center", justifyContent: "center" }}>
-                <GraduationCap size={20} color={C.accent} />
+              <div style={{ width: "40px", height: "40px", borderRadius: "10px", background: `linear-gradient(135deg, ${C.accent}40, ${C.accent}20)`, border: `1.5px solid ${C.accent}60`, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <Users size={20} color={C.accent} />
               </div>
               <div>
                 <span style={{ display: "block", color: C.accent, fontWeight: 700, fontSize: "16px", fontFamily: "Plus Jakarta Sans, sans-serif" }}>SCRS</span>
@@ -154,8 +154,8 @@ function Login() {
           <div style={{ width: "100%", maxWidth: "440px" }}>
             {/* mobile brand */}
             <div className="flex lg:hidden" style={{ marginBottom: "32px", alignItems: "center", gap: "10px", justifyContent: "center" }}>
-              <div style={{ width: "36px", height: "36px", borderRadius: "9px", background: `${C.accent}20`, border: `1.5px solid ${C.accent}40`, display: "flex", alignItems: "center", justifyContent: "center" }}>
-                <GraduationCap size={18} color={C.accent} />
+              <div style={{ width: "36px", height: "36px", borderRadius: "9px", background: `linear-gradient(135deg, ${C.accent}40, ${C.accent}20)`, border: `1.5px solid ${C.accent}60`, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <Users size={18} color={C.accent} />
               </div>
               <span style={{ color: C.accent, fontWeight: 700, fontSize: "18px", fontFamily: "Plus Jakarta Sans, sans-serif" }}>SCRS</span>
             </div>

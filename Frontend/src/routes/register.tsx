@@ -319,6 +319,15 @@ function Register() {
                   </div>
                   <ErrMsg k="password" />
                   <PwBar pw={password} isDark={isDark} />
+                  <div style={{ marginTop: "8px", padding: "8px", background: `${C.accent}10`, borderRadius: "6px", fontSize: "11px", color: C.textMuted, lineHeight: "1.4" }}>
+                    <p style={{ margin: "0 0 4px", fontWeight: 600 }}>Password must include:</p>
+                    <ul style={{ margin: "0", paddingLeft: "16px" }}>
+                      <li>✓ Uppercase letter (A-Z)</li>
+                      <li>✓ Lowercase letter (a-z)</li>
+                      <li>✓ Number (0-9)</li>
+                      <li>✓ Special character (!@#$%^&*)</li>
+                    </ul>
+                  </div>
                 </div>
 
                 {/* confirm */}

@@ -269,7 +269,7 @@ function Register() {
                       ) : (
                         <>
                       <select id="reg-dept" value={deptId} onChange={(e) => setDeptId(e.target.value)}
-                        style={{ ...inputS("deptId"), appearance: "none", paddingRight: "44px", color: C.text }}
+                        style={{ ...inputS("deptId"), appearance: "none", paddingRight: "44px", color: C.text, background: isDark ? "#0b1626" : "#f1f5f9" }}
                         onFocus={onF} onBlur={onB("deptId")} onMouseEnter={onHEnter("deptId")} onMouseLeave={onHLeave("deptId")}>
                         {deptsError
                           ? <option value="">⚠ Backend error</option>
@@ -289,7 +289,7 @@ function Register() {
                     <div style={{ position: "relative" }}>
                       <Calendar size={18} color={C.textMuted} style={{ position: "absolute", left: "14px", top: "50%", transform: "translateY(-50%)", pointerEvents: "none", zIndex: 1 }} />
                       <select id="reg-year" value={year} onChange={(e) => setYear(e.target.value)}
-                        style={{ ...inputS(""), appearance: "none", paddingRight: "44px", color: C.text }}
+                        style={{ ...inputS(""), appearance: "none", paddingRight: "44px", color: C.text, background: isDark ? "#0b1626" : "#f1f5f9" }}
                         onFocus={onF} onBlur={onB("")} onMouseEnter={onHEnter("")} onMouseLeave={onHLeave("")}>
                         {[1, 2, 3, 4].map((y) => <option key={y} value={y} style={{ color: C.text }}>Year {y}</option>)}
                       </select>

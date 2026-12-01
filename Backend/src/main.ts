@@ -8,21 +8,24 @@ async function bootstrap() {
     logger: ['log', 'error', 'warn'],
   });
 
-  // CORS Configuration — allow all localhost origins in development
+  // CORS Configuration
   const allowedOrigins = process.env.CORS_ORIGIN
     ? process.env.CORS_ORIGIN.split(',').map((o) => o.trim()).filter(Boolean)
     : [];
 
   app.enableCors({
     origin: (origin, callback) => {
-      // Allow requests with no origin (curl, Postman, server-to-server)
       if (!origin) return callback(null, true);
-      // Allow any localhost port in development
-      if (process.env.NODE_ENV !== 'production' && /^http:\/\/localhost:\d+$/.test(origin)) {
+
+      if (
+        process.env.NODE_ENV !== 'production' &&
+        /^http:\/\/localhost:\d+$/.test(origin)
+      ) {
         return callback(null, true);
       }
-      // Allow explicitly listed origins
+
       if (allowedOrigins.includes(origin)) return callback(null, true);
+
       callback(new Error(`CORS: origin ${origin} not allowed`));
     },
     credentials: true,
@@ -42,7 +45,7 @@ async function bootstrap() {
     }),
   );
 
-  // Global Prefix
+  // Global API Prefix
   app.setGlobalPrefix('api/v1');
 
   // Swagger Configuration
@@ -59,17 +62,17 @@ async function bootstrap() {
       },
       'JWT-auth',
     )
-    .addServer(`http://localhost:${process.env.PORT}`, 'Development')
     .build();
 
   const document = SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('api/docs', app, document);
 
-  const port = process.env.PORT || 3000;
-  await app.listen(port, () => {
-    console.log(`🚀 SCRS Backend running at http://localhost:${port}`);
-    console.log(`📚 Swagger Documentation: http://localhost:${port}/api/docs`);
-  });
+  // Render port and host configuration
+  const port = Number(process.env.PORT) || 3000;
+  await app.listen(port, '0.0.0.0');
+
+  console.log(`SCRS Backend running on port ${port}`);
+  console.log(`Swagger Documentation: /api/docs`);
 }
 
 bootstrap();

@@ -136,7 +136,7 @@ function Login() {
               The modern way to <span style={{ color: C.accent }}>register courses.</span>
             </h2>
             <p style={{ color: C.textMuted, fontSize: "16px", lineHeight: 1.6, margin: "0 0 36px" }}>
-              Sign in to manage your registrations, view timetables, and track academic progress — all in one place.
+              Sign in to manage your registrations, view timetables, and track academic progress all in one place.
             </p>
             <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "14px" }}>
               {HERO_CHECKLIST.map((item) => (

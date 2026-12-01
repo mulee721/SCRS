@@ -336,10 +336,12 @@ function Register() {
                     </button>
                   </div>
                   <ErrMsg k="confirm" />
-                  {confirm.length > 0 && !err.confirm && password === confirm && (
-                    <p style={{ color: C.accent, fontSize: "12px", marginTop: "6px", display: "flex", alignItems: "center", gap: "4px" }}>
-                      <CheckCircle2 size={13} /> Passwords match
-                    </p>
+                  {password.length > 0 && confirm.length > 0 && (
+                    password === confirm 
+                      ? <p style={{ color: C.accent, fontSize: "12px", marginTop: "6px", display: "flex", alignItems: "center", gap: "4px" }}>
+                          <CheckCircle2 size={13} /> Passwords match
+                        </p>
+                      : <p style={{ color: "#dc2626", fontSize: "12px", marginTop: "6px" }}>Passwords don't match</p>
                   )}
                 </div>
               </div>

@@ -96,8 +96,10 @@ function Register() {
       await registerStudent({ name: name.trim(), email: email.trim().toLowerCase(), phone: phone.trim(), deptId, year: Number(year), password });
       toast.success("Account created! Please sign in.");
       navigate({ to: "/login" });
-    } catch (x) {
-      setErr({ form: (x as Error).message });
+    } catch (x: any) {
+      const errorMsg = x.response?.data?.message || x.message || "Registration failed. Please check your details.";
+      setErr({ form: errorMsg });
+      console.error("Registration error:", errorMsg, x.response?.data);
     } finally {
       setLoading(false);
     }

@@ -268,13 +268,13 @@ function Register() {
                         </div>
                       ) : (
                         <>
-                          <select id="reg-dept" value={deptId} onChange={(e) => setDeptId(e.target.value)}
-                            style={{ ...inputS("deptId"), appearance: "none", paddingRight: "44px" }}
-                            onFocus={onF} onBlur={onB("deptId")} onMouseEnter={onHEnter("deptId")} onMouseLeave={onHLeave("deptId")}>
-                            {deptsError
-                              ? <option value="">⚠ Backend error</option>
-                              : <><option value="">Select department</option>{depts.map((d) => <option key={d._id} value={d._id}>{d.code} — {d.name}</option>)}</>}
-                          </select>
+                      <select id="reg-dept" value={deptId} onChange={(e) => setDeptId(e.target.value)}
+                        style={{ ...inputS("deptId"), appearance: "none", paddingRight: "44px", color: C.text }}
+                        onFocus={onF} onBlur={onB("deptId")} onMouseEnter={onHEnter("deptId")} onMouseLeave={onHLeave("deptId")}>
+                        {deptsError
+                          ? <option value="">⚠ Backend error</option>
+                          : <><option value="" style={{ color: C.textMuted }}>Select department</option>{depts.map((d) => <option key={d._id} value={d._id} style={{ color: C.text }}>{d.code} — {d.name}</option>)}</>}
+                      </select>
                           <ChevronDown size={18} color={C.textMuted} style={{ position: "absolute", right: "14px", top: "50%", transform: "translateY(-50%)", pointerEvents: "none" }} />
                         </>
                       )}
@@ -289,9 +289,9 @@ function Register() {
                     <div style={{ position: "relative" }}>
                       <Calendar size={18} color={C.textMuted} style={{ position: "absolute", left: "14px", top: "50%", transform: "translateY(-50%)", pointerEvents: "none", zIndex: 1 }} />
                       <select id="reg-year" value={year} onChange={(e) => setYear(e.target.value)}
-                        style={{ ...inputS(""), appearance: "none", paddingRight: "44px" }}
+                        style={{ ...inputS(""), appearance: "none", paddingRight: "44px", color: C.text }}
                         onFocus={onF} onBlur={onB("")} onMouseEnter={onHEnter("")} onMouseLeave={onHLeave("")}>
-                        {[1, 2, 3, 4].map((y) => <option key={y} value={y}>Year {y}</option>)}
+                        {[1, 2, 3, 4].map((y) => <option key={y} value={y} style={{ color: C.text }}>Year {y}</option>)}
                       </select>
                       <ChevronDown size={18} color={C.textMuted} style={{ position: "absolute", right: "14px", top: "50%", transform: "translateY(-50%)", pointerEvents: "none" }} />
                     </div>
